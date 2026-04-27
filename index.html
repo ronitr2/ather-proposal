@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juspay × Ather — Partnership Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+<style>
+  :root {
+    --juspay-blue: #0465d7;
+    --juspay-blue-light: rgba(4,101,215,0.09);
+    --juspay-blue-border: rgba(4,101,215,0.22);
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --text-muted: #999999;
+    --border: #e5e7eb;
+    --card-bg: #f9fafb;
+    --bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 1100px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo-img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 72px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .section:last-child { border-bottom: none; }
+
+  /* COVER */
+  .cover {
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(4,101,215,0.06) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(4,101,215,0.04) 0%, transparent 60%);
+  }
+
+  .cover-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--juspay-blue); margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 58px; font-weight: 800;
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin-bottom: 8px; color: var(--text-primary);
+  }
+  .cover-title .accent { color: var(--juspay-blue); }
+
+  .cover-subtitle {
+    font-size: 15px; color: var(--text-secondary);
+    margin-top: 20px; max-width: 480px; line-height: 1.7;
+  }
+
+  .cover-pills {
+    display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 8px 18px; border-radius: 100px;
+    font-family: 'Sora', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    border: 1px solid var(--juspay-blue-border);
+    color: var(--juspay-blue);
+    background: var(--juspay-blue-light);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--juspay-blue); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--juspay-blue); opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 36px; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.025em;
+    margin-bottom: 10px; color: var(--text-primary);
+  }
+  .section-title .muted { color: var(--text-muted); font-weight: 300; }
+
+  .section-desc {
+    font-size: 14px; color: var(--text-secondary);
+    max-width: 540px; line-height: 1.8; margin-bottom: 44px;
+  }
+
+  /* JOURNEY */
+  .journey-flow {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; margin-bottom: 28px; position: relative;
+  }
+  .journey-step { text-align: center; position: relative; }
+  .journey-step::after {
+    content: '→'; position: absolute;
+    right: -10px; top: 14px;
+    color: var(--text-muted); font-size: 16px; z-index: 2;
+  }
+  .journey-step:last-child::after { display: none; }
+
+  .step-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; border: 1px solid var(--border);
+    background: #fff;
+  }
+  .step-icon.broken {
+    background: rgba(220,38,38,0.06);
+    border-color: rgba(220,38,38,0.3);
+  }
+
+  .step-label {
+    font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .step-label.broken-label { color: #dc2626; }
+
+  .break-badge {
+    display: inline-block; margin-top: 6px;
+    padding: 3px 10px;
+    background: rgba(220,38,38,0.07);
+    border: 1px solid rgba(220,38,38,0.22);
+    border-radius: 100px;
+    font-size: 10px; font-weight: 600; color: #dc2626;
+    font-family: 'Sora', sans-serif; letter-spacing: 0.05em;
+  }
+
+  /* PAIN CARDS */
+  .pain-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .pain-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .pain-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #dc2626, transparent);
+  }
+  .pain-number {
+    font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700;
+    color: rgba(220,38,38,0.4); letter-spacing: 0.15em; margin-bottom: 10px;
+  }
+  .pain-title {
+    font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700;
+    margin-bottom: 8px; color: var(--text-primary);
+  }
+  .pain-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; }
+
+  /* SOLUTION */
+  .solution-split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+  }
+  .solution-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px; position: relative; overflow: hidden;
+  }
+  .solution-card.primary, .solution-card.secondary {
+    border-color: var(--juspay-blue-border);
+    background: rgba(4,101,215,0.025);
+  }
+  .solution-card.primary::before, .solution-card.secondary::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--juspay-blue), transparent);
+  }
+
+  .card-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 100px;
+    font-family: 'Sora', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px;
+    background: var(--juspay-blue-light); color: var(--juspay-blue);
+  }
+
+  .card-title {
+    font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 14px; color: var(--text-primary);
+  }
+
+  .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .benefit-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .benefit-list li::before {
+    content: '✓'; font-size: 10px; font-weight: 700;
+    color: var(--juspay-blue); flex-shrink: 0; margin-top: 2px;
+    background: var(--juspay-blue-light);
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+  }
+
+  /* ROUTING */
+  .routing-box {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; margin-bottom: 16px;
+  }
+  .routing-title {
+    font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--text-secondary); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .gateway-row {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 12px; color: var(--text-secondary);
+    padding: 10px 14px; background: #fff;
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+  }
+  .gateway-status {
+    margin-left: auto; font-family: 'Sora', sans-serif;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .status-active { background: rgba(22,163,74,0.1); color: #16a34a; }
+  .status-backup { background: rgba(217,119,6,0.1); color: #d97706; }
+  .status-idle { background: rgba(4,101,215,0.08); color: var(--juspay-blue); }
+
+  /* FULL CARD / TOUCHPOINTS */
+  .full-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 22px 26px;
+  }
+  .touchpoints { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .tp-item {
+    padding: 7px 14px; background: #fff; border: 1px solid var(--border);
+    border-radius: 100px; font-size: 12px; color: var(--text-secondary);
+    font-family: 'Sora', sans-serif; font-weight: 500;
+  }
+
+  /* CREDIT COMPARE */
+  .credit-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;
+  }
+  .compare-col { border-radius: 20px; padding: 28px; }
+  .compare-col.before {
+    background: rgba(220,38,38,0.03);
+    border: 1px solid rgba(220,38,38,0.16);
+  }
+  .compare-col.after {
+    background: rgba(4,101,215,0.03);
+    border: 1px solid var(--juspay-blue-border);
+  }
+  .compare-header {
+    font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .compare-header.red { color: #dc2626; }
+  .compare-header.blue { color: var(--juspay-blue); }
+  .compare-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 14px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .compare-item .icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+  /* LSP LOGO GRID */
+  .lsp-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 14px; margin-bottom: 32px;
+  }
+  .lsp-logo-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: center;
+    height: 68px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .lsp-logo-card img, .lsp-logo-img {
+    max-height: 38px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* PAY IN PARTS */
+  .parts-visual {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px; margin-top: 20px;
+  }
+  .parts-breakdown {
+    display: flex; gap: 8px; align-items: stretch;
+    height: 52px; border-radius: 10px; overflow: hidden;
+    margin-bottom: 16px; margin-top: 10px;
+  }
+  .part-block {
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700;
+    flex: 1; text-align: center; line-height: 1.4;
+  }
+  .part-block.cc { background: rgba(4,101,215,0.11); color: var(--juspay-blue); border: 1px solid rgba(4,101,215,0.22); }
+  .part-block.nb { background: rgba(22,163,74,0.1); color: #16a34a; border: 1px solid rgba(22,163,74,0.22); }
+  .part-block.loan { background: rgba(217,119,6,0.1); color: #b45309; border: 1px solid rgba(217,119,6,0.22); }
+
+  .parts-labels {
+    display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+  }
+  .parts-label-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .label-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* MISC */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .cap-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 18px;
+  }
+  .cap-icon { font-size: 20px; margin-bottom: 10px; }
+  .cap-name {
+    font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700;
+    margin-bottom: 6px; color: var(--text-primary);
+  }
+  .cap-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* CTA */
+  .cta-section {
+    min-height: 360px; display: flex; flex-direction: column;
+    justify-content: center; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 100%, rgba(4,101,215,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 50% 0%, rgba(4,101,215,0.04) 0%, transparent 60%);
+  }
+  .cta-tagline {
+    font-family: 'Sora', sans-serif; font-size: 42px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+    position: relative; color: var(--text-primary);
+  }
+  .cta-sub {
+    font-size: 15px; color: var(--text-secondary);
+    max-width: 520px; margin: 0 auto 40px; line-height: 1.8; position: relative;
+  }
+  .cta-buttons { display: flex; gap: 14px; justify-content: center; position: relative; }
+  .btn-primary {
+    padding: 14px 32px; background: var(--juspay-blue); color: #fff;
+    border-radius: 100px; font-family: 'Sora', sans-serif;
+    font-weight: 700; font-size: 13px; letter-spacing: 0.03em; text-decoration: none;
+  }
+  .btn-outline {
+    padding: 14px 32px; border: 1px solid var(--border); color: var(--text-secondary);
+    border-radius: 100px; font-family: 'Sora', sans-serif;
+    font-weight: 600; font-size: 13px; letter-spacing: 0.03em; text-decoration: none;
+  }
+
+  .page-num {
+    position: absolute; bottom: 24px; right: 48px;
+    font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 500;
+    color: var(--text-muted); letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScA-BLZrVIosTBH2EUjhcoc6ygTynk_zijAQ&s" alt="Juspay" class="logo-img" />
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU2IQQSX3VnRw_TcIoEgZeY2XQV22oKwH2YQ&s" alt="Ather" class="logo-img" />
+  </header>
+
+
+  <!-- PAGE 1 — COVER -->
+  <div class="section cover">
+    <div class="cover-bg"></div>
+    <div class="cover-grid"></div>
+    <div style="position: relative;">
+      <div class="cover-eyebrow">Partnership Proposal · Confidential</div>
+      <div class="cover-title">
+        Payments as<br>
+        <span class="accent">Seamless</span> as<br>
+        the Ride.
+      </div>
+      <p class="cover-subtitle">
+        Ather's product experience is exceptional from discovery to doorstep — except one moment. We're here to fix that last mile.
+      </p>
+      <div class="cover-pills">
+        <span class="pill">Breeze — Ather Shop</span>
+        <span class="pill">HyperCheckout</span>
+        <span class="pill">HyperCredit</span>
+        <span class="pill">Pay in Parts</span>
+        <span class="pill">Dealer Reseller Network</span>
+      </div>
+    </div>
+    <span class="page-num">01 / 06</span>
+  </div>
+
+
+
+
+  <!-- PAGE 2 — BREEZE FOR ATHER SHOP -->
+  <div class="section" style="position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 90% 40%, rgba(94,68,255,0.04) 0%, transparent 65%), radial-gradient(ellipse 30% 40% at 10% 80%, rgba(4,101,215,0.03) 0%, transparent 60%); pointer-events: none;"></div>
+
+    <div style="position: relative;">
+
+      <!-- Header row: label left, logos right -->
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px;">
+        <div class="section-label" style="color: #5E44FF; margin-bottom: 0;">Ather Shop · Primary Use Case</div>
+        <!-- Logos top-right -->
+        <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+          <img src="https://super.money/img/breeze-og.png" alt="Super Money Breeze" style="height: 52px; width: auto; object-fit: contain; border-radius: 10px;" />
+          <span style="font-family: 'Sora', sans-serif; font-size: 16px; color: #999; font-weight: 400;">×</span>
+          <span style="font-family: 'Gilroy', 'Sora', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 34px; font-weight: 800; color: #111; letter-spacing: -0.02em; line-height: 1; display: inline-flex; align-items: center; height: 52px;">Ather Shop</span>
+        </div>
+      </div>
+
+      <!-- Title + description -->
+      <div style="margin-bottom: 28px;">
+        <div class="section-title" style="margin-bottom: 8px;">Supercharging Ather Shop<br><span class="muted">with Breeze Checkout</span></div>
+        <p class="section-desc" style="margin-bottom: 0;">
+          Ather Shop is Ather's accessories &amp; merchandise storefront — and the most immediate opportunity to transform the customer experience. Powered by <strong style="color:#111;">Super.Money</strong> (Flipkart Group), Breeze is India's fastest 1-click D2C checkout with access to 500Mn+ shopper profiles.
+        </p>
+      </div>
+
+      <!-- Stat row — numbers in black, top border in Juspay blue for consistency -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px;">
+        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; border-top: 2px solid var(--juspay-blue);">
+          <div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1;">25%</div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;">Boost in<br>Conversion Rate</div>
+        </div>
+        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; border-top: 2px solid var(--juspay-blue);">
+          <div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1;">98%</div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;">Address<br>Pre-fill Rate</div>
+        </div>
+        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; border-top: 2px solid var(--juspay-blue);">
+          <div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1;">30%</div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;">Reduction<br>in RTO Rate</div>
+        </div>
+        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; border-top: 2px solid var(--juspay-blue);">
+          <div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1;">500Mn</div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;">Shopper<br>Profiles</div>
+        </div>
+      </div>
+
+      <!-- Pain points + solution cards -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+
+        <!-- Card 1: Checkout Experience -->
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #5E44FF, transparent);"></div>
+          <div style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px;">
+            <span style="font-size: 20px;">🛒</span>
+            <div>
+              <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #5E44FF; margin-bottom: 4px;">Branded 1-Click Checkout</div>
+              <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-family: 'Sora', sans-serif;">Current: PA widget takes over the screen</div>
+            </div>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;">The PA's payment widget nearly erases Ather's branding at checkout. Breeze delivers a <strong style="font-weight: 900; color: #111;">fully Ather-branded, zero-redirection 1-click checkout</strong> — the fastest in India — with a proven <strong style="font-weight: 900; color: #111;">25% boost in conversions</strong>.</div>
+        </div>
+
+        <!-- Card 2: Address Pre-fill -->
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #5E44FF, transparent);"></div>
+          <div style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px;">
+            <span style="font-size: 20px;">📍</span>
+            <div>
+              <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #5E44FF; margin-bottom: 4px;">98% Address Pre-fill + Multilingual AI</div>
+              <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-family: 'Sora', sans-serif;">Outdated Addresses &amp; Manual Entry</div>
+            </div>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;">Powered by 500Mn+ shopper profiles spanning across Flipkart's Group Companies like Flipkart, Flipkart Minutes and Myntra, Breeze pre-fills addresses for <strong style="font-weight: 900; color: #111;">98% of customers</strong>. AI-driven multilingual address validation and grading further ensure accurate deliveries.</div>
+        </div>
+
+        <!-- Card 3: Offers Engine -->
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #5E44FF, transparent);"></div>
+          <div style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px;">
+            <span style="font-size: 20px;">🎯</span>
+            <div>
+              <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #5E44FF; margin-bottom: 4px;">Advanced Offers Engine</div>
+              <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-family: 'Sora', sans-serif;">Current: Only standard PA-configured offers</div>
+            </div>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;">Breeze unlocks <strong style="font-weight: 900; color: #111;">pre-login offer discovery</strong>, store offers (flat, %, tiered, bundled, SKU-specific), payment offers, auto-applied offers, and personalised promotions by customer segment.</div>
+        </div>
+
+        <!-- Card 4: Cross-sell / Upsell -->
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #5E44FF, transparent);"></div>
+          <div style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px;">
+            <span style="font-size: 20px;">📦</span>
+            <div>
+              <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #5E44FF; margin-bottom: 4px;">Cross-sell &amp; Upsell at Checkout</div>
+              <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-family: 'Sora', sans-serif;">Current: Zero cross/upsell capability</div>
+            </div>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;">Ather currently has no upsell capability at the cart or checkout. Breeze enables <strong style="font-weight: 900; color: #111;">cross-sell and bundled upsells</strong> directly within the checkout flow — turning every order into a bigger one.</div>
+        </div>
+
+      </div>
+
+      <!-- COD callout — purple background and border -->
+      <div style="margin-top: 14px; background: rgba(94,68,255,0.06); border: 1px solid rgba(94,68,255,0.3); border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; gap: 16px;">
+        <span style="font-size: 22px; flex-shrink: 0;">🚚</span>
+        <div>
+          <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Future-Ready: Partial COD + RTO Intelligence</div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;">Ather Shop currently has no COD. If Ather ever chooses to enable it, Breeze supports <strong style="font-weight: 900; color: #111;">Token Advance COD</strong> (partial upfront + rest on delivery) and an AI-powered RTO score engine trained on 5Mn+ daily orders — automatically flagging, discouraging, and managing risky orders before they happen.</div>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">02 / 06</span>
+  </div>
+
+
+  <!-- PAGE 3 — THE PROBLEM -->
+  <div class="section" style="position: relative;">
+    <div class="section-label">The Problem</div>
+    <div class="section-title">
+      A world-class journey<br>
+      <span class="muted">with a late-stage friction point</span>
+    </div>
+    <p class="section-desc">
+      Ather's website is among the best in Indian automotive — intuitive, beautiful, and brand-consistent. But the moment a customer hits "Pay", everything changes.
+    </p>
+
+    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 32px;">
+      <div style="font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">Customer Journey on Ather Website</div>
+      <div class="journey-flow">
+        <div class="journey-step">
+          <div class="step-icon">🔍</div>
+          <div class="step-label">Discover</div>
+        </div>
+        <div class="journey-step">
+          <div class="step-icon">🛵</div>
+          <div class="step-label">Configure</div>
+        </div>
+        <div class="journey-step">
+          <div class="step-icon">🏠</div>
+          <div class="step-label">Book Test Ride</div>
+        </div>
+        <div class="journey-step">
+          <div class="step-icon">🛒</div>
+          <div class="step-label">Order Online</div>
+        </div>
+        <div class="journey-step">
+          <div class="step-icon broken">💳</div>
+          <div class="step-label broken-label">Pay</div>
+          <div class="break-badge">⚠ Breaks Here</div>
+        </div>
+      </div>
+      <div style="font-size: 12.5px; color: #7a2020; line-height: 1.7; padding: 16px; background: rgba(220,38,38,0.05); border: 1px solid rgba(220,38,38,0.14); border-radius: 12px; margin-top: 8px;">
+        Your PA's payment widget takes over the screen — on desktop it overlays a full iframe, on mobile it becomes an entirely external-feeling page. Five steps of premium brand experience, undone in the final moment.
+      </div>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-number">PAIN 01</div>
+        <div class="pain-title">Brand Experience Breaks</div>
+        <div class="pain-desc">Your PA's widget interrupts the seamless Ather UI with a foreign payment experience — especially jarring on mobile where it feels like a full external redirect.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">PAIN 02</div>
+        <div class="pain-title">Ather Doesn't Own the Page</div>
+        <div class="pain-desc">The payment page is controlled entirely by your PA. Ather's branding is reduced to a name and logo — no typography, no color palette, no Ather DNA.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">PAIN 03</div>
+        <div class="pain-title">High-Value Anxiety</div>
+        <div class="pain-desc">A ₹1.5L+ scooter purchase through a visually disjointed checkout raises trust doubts. Customers feel money leaving Ather rather than being received by Ather.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">PAIN 04</div>
+        <div class="pain-title">Multi-Gateway Complexity</div>
+        <div class="pain-desc">If Ather onboards a second payment gateway, they must rebuild a custom payment UI or expose customers to PG-selection — a backend decision the customer should never see.</div>
+      </div>
+    </div>
+
+    <span class="page-num">03 / 06</span>
+  </div>
+
+
+  <!-- PAGE 4 — HYPERCHECKOUT -->
+  <div class="section" style="position: relative;">
+    <div class="section-label">Solution 01</div>
+    <div class="section-title">HyperCheckout</div>
+    <p class="section-desc">
+      Ather owns the payment page — fully branded, fully in-house, powered by Juspay. One checkout experience across every touchpoint and every payment gateway, forever.
+    </p>
+
+    <div class="solution-split">
+      <div>
+        <div class="solution-card primary" style="margin-bottom: 16px;">
+          <span class="card-tag">Ather Owns The Checkout</span>
+          <div class="card-title">A Payment Page<br>Built for Ather</div>
+          <ul class="benefit-list">
+            <li>Fully customised to Ather's brand guidelines — typography, colors, motion</li>
+            <li>Feels native to the website, not like an external redirect</li>
+            <li>Reduces trust anxiety for high-ticket transactions (₹1L–₹2L+)</li>
+            <li>Works seamlessly with the new at-home Rizta test ride → purchase funnel</li>
+          </ul>
+        </div>
+        <div class="solution-card secondary">
+          <span class="card-tag">Orchestration Engine</span>
+          <div class="card-title">Smart Routing,<br>Zero Complexity</div>
+          <ul class="benefit-list">
+            <li>Success-based & health-based routing across PGs via the Juspay dashboard</li>
+            <li>Multi-gateway without multi-UX — the customer always sees Ather</li>
+            <li>Fewer failures = fewer drop-offs at the most critical moment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="routing-box">
+          <div class="routing-title" style="display:flex; align-items:center; justify-content:space-between;">
+            <span>🔀 Live Gateway Orchestration</span>
+            <span style="font-size:10px; font-weight:500; color:var(--text-muted); letter-spacing:0.05em; text-transform:none; font-family:'DM Sans',sans-serif; background:#f3f4f6; border:1px solid var(--border); border-radius:100px; padding:3px 10px;">For illustration only</span>
+          </div>
+          <div class="gateway-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Razorpay_logo.svg" alt="Razorpay" style="height:18px; width:auto; object-fit:contain; flex-shrink:0;" />
+            <span style="margin-left:4px;">Razorpay</span>
+            <span class="gateway-status status-active">Primary · 94% SR</span>
+          </div>
+          <div class="gateway-row">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStPSwjrCGLsxtGAtrogMziqQ-uSR0bqT7yFg&s" alt="Cashfree" style="height:18px; width:auto; object-fit:contain; flex-shrink:0;" />
+            <span style="margin-left:4px;">Cashfree / PayU</span>
+            <span class="gateway-status status-backup">Backup · Auto-routed</span>
+          </div>
+          <div class="gateway-row">
+            <span>⚪</span>
+            <span>Future Gateway</span>
+            <span class="gateway-status status-idle">Plug &amp; Play · 300+ Integrations</span>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 12px; line-height: 1.6;">
+            Ather's customers never see the gateway. They only see Ather.
+          </div>
+        </div>
+
+        <div class="full-card">
+          <div style="font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;">One Checkout. Every Ather Touchpoint.</div>
+          <div class="touchpoints">
+            <span class="tp-item">🛵 Scooter Purchase</span>
+            <span class="tp-item">⚡ Ather Grid Charging</span>
+            <span class="tp-item">🔧 Service Bookings</span>
+            <span class="tp-item">🛍 Ather Shop</span>
+            <span class="tp-item">🛡 Extended Warranty</span>
+            <span class="tp-item">🚗 RSA</span>
+            <span class="tp-item">🎽 Accessories</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 16px; line-height: 1.7; padding-top: 16px; border-top: 1px solid var(--border);">
+            One consistent payment experience across the entire Ather lifetime — reinforcing the <em style="color: var(--text-primary);">"It's easy on an Ather"</em> promise at every step.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">04 / 06</span>
+  </div>
+
+
+  <!-- PAGE 5 — HYPERCREDIT + PAY IN PARTS -->
+  <div class="section" style="position: relative;">
+    <div class="section-label">Solution 02 + 03</div>
+    <div class="section-title">HyperCredit <span class="muted">&</span> Pay in Parts</div>
+    <p class="section-desc">
+      Supercharge Ather's Flexipay with instant on-checkout lending — and unlock a new way to pay large amounts across multiple payment instruments.
+    </p>
+
+    <div class="credit-compare">
+      <div class="compare-col before">
+        <div class="compare-header red">⚠ Current Flexipay</div>
+        <div class="compare-item"><span class="icon">🔗</span><span>Customer visits external EMI calculator, manually evaluates each partner</span></div>
+        <div class="compare-item"><span class="icon">📞</span><span>Must contact bank representatives individually for each lender</span></div>
+        <div class="compare-item"><span class="icon">❓</span><span>No guarantee of eligibility — customer may be rejected after investing time</span></div>
+        <div class="compare-item"><span class="icon">📄</span><span>KYC, mandate, and KFS signing done offline or on separate bank portals</span></div>
+        <div class="compare-item"><span class="icon">🏢</span><span>Dealer-dependent — not fully digital or self-serve</span></div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-header blue">✓ With HyperCredit</div>
+        <div class="compare-item"><span class="icon">⚡</span><span>Preliminary underwriting at checkout — only show offers the customer is eligible for</span></div>
+        <div class="compare-item"><span class="icon">🎯</span><span>Side-by-side loan comparison directly on the payment page</span></div>
+        <div class="compare-item"><span class="icon">📱</span><span>100% digital: KYC, mandate setup & KFS signing — all in one flow</span></div>
+        <div class="compare-item"><span class="icon">🤝</span><span>Assisted mode for dealership walk-ins or self-serve for digital buyers</span></div>
+        <div class="compare-item"><span class="icon">🚀</span><span>Zero wasted conversations with banks for ineligible loans</span></div>
+      </div>
+    </div>
+
+    <!-- LSP Logos -->
+    <div>
+      <div style="font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px;">Juspay's Automotive LSP Network</div>
+      <div class="lsp-logo-grid">
+        <div class="lsp-logo-card">
+          <img src="https://logowik.com/content/uploads/images/idfc-first-bank8846.jpg" alt="IDFC First Bank" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/ICICI_Bank_Logo.svg/960px-ICICI_Bank_Logo.svg.png" alt="ICICI Bank" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Bajaj-Finserv-Logo.jpg" alt="Bajaj Finserv" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://bankedge.in/wp-content/uploads/2023/07/AU-bank-logo.jpg" alt="AU Small Finance Bank" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://cdn.worldvectorlogo.com/logos/tvs-credit.svg" alt="TVS Credit" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://complogosapi.cmots.com/complogodata/HDBFinancialServicesLtd_90004750_33990.png" alt="HDB Financial" class="lsp-logo-img" />
+        </div>
+        <div class="lsp-logo-card">
+          <img src="https://i.pinimg.com/736x/a8/e3/02/a8e302e62f283694c1c25f1d1233d7a4.jpg" alt="Shriram Finance" class="lsp-logo-img" />
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Pay in Parts -->
+    <div class="section-label" style="margin-bottom: 14px;">Add-on</div>
+    <div style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--text-primary);">Pay in Parts</div>
+    <p style="font-size: 13.5px; color: var(--text-secondary); max-width: 560px; line-height: 1.7; margin-bottom: 4px;">
+      High-value purchases like the 450 Apex shouldn't be limited by a single payment method or a single account's limit. Let customers combine Credit Card + Savings + Loan in one checkout — at zero extra cost.
+    </p>
+
+    <div class="parts-visual">
+      <div style="font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">Example: Ather 450 Apex (₹1,49,999)</div>
+      <div class="parts-breakdown">
+        <div class="part-block cc">💳 Credit Card<br>₹50,000</div>
+        <div class="part-block nb">🏦 Net Banking<br>₹49,999</div>
+        <div class="part-block loan">📋 Loan / BNPL<br>₹50,000</div>
+      </div>
+      <div class="parts-labels">
+        <div class="parts-label-item"><div class="label-dot" style="background: rgba(4,101,215,0.55);"></div>Credit Card</div>
+        <div class="parts-label-item"><div class="label-dot" style="background: rgba(22,163,74,0.55);"></div>Net Banking</div>
+        <div class="parts-label-item"><div class="label-dot" style="background: rgba(217,119,6,0.55);"></div>Loan / EMI / BNPL</div>
+        <div class="parts-label-item" style="margin-left: auto; font-size: 11px;">
+          <span style="color: var(--juspay-blue); font-family: 'Sora', sans-serif; font-weight: 700;">0 charges</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">05 / 06</span>
+  </div>
+
+
+  <!-- PAGE 6 — DEALER RESELLER + CLOSING -->
+  <div class="section" style="position: relative;">
+    <div class="section-label">Additional Capability</div>
+    <div class="section-title" style="margin-bottom: 10px;">Dealer Reseller Network</div>
+    <p class="section-desc" style="margin-bottom: 28px;">
+      Every Ather dealer gets their own Juspay-powered dashboard to process payments — while Ather retains full OEM-level oversight and control.
+    </p>
+
+    <div class="three-col" style="margin-bottom: 40px;">
+      <div class="cap-card">
+        <div class="cap-icon">🏪</div>
+        <div class="cap-name">Dealer Dashboard</div>
+        <div class="cap-desc">Each dealer gets an independent dashboard to initiate & track payments for walk-in customers.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🎛</div>
+        <div class="cap-name">OEM Control Layer</div>
+        <div class="cap-desc">Ather sits at the top — full visibility, controls, and reporting across the entire dealer network.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🔗</div>
+        <div class="cap-name">Unified Experience</div>
+        <div class="cap-desc">Whether it's online or at a showroom, the customer sees the same Ather-branded checkout.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-bg"></div>
+      <div class="cta-tagline">
+        We are Ather's<br>
+        <span style="color: var(--juspay-blue);">extended payments team.</span>
+      </div>
+      <p class="cta-sub">
+        We handle the complexity of every transaction, giving Ather the freedom to focus entirely on engineering India's best EVs.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://juspay.io" class="btn-primary">juspay.io</a>
+      </div>
+    </div>
+
+    <span class="page-num">06 / 06</span>
+  </div>
+
+</div>
+
+</body>
+</html>
